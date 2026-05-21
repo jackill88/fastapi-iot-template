@@ -24,6 +24,22 @@ class Settings(BaseSettings):
     device_auth_cache_ttl_seconds: int = 300
     device_auth_required: bool = True
 
+    oauth_stub_enabled: bool = True
+    oauth_stub_token: str = "dev-admin-token"
+    oauth_require_admin_claim: bool = True
+
+    file_storage_path: str = "./data/uploads"
+    file_upload_max_bytes: int = 52_428_800
+
+    redis_url: str | None = None
+    auth_redis_fail_closed: bool = True
+
+    trust_edge_auth: bool = False
+    edge_auth_require_verified_header: bool = True
+    trusted_proxy_cidrs: str = ""
+
+    internal_auth_enabled: bool = True
+
 
 @lru_cache
 def get_settings() -> Settings:

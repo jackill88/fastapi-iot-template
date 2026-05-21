@@ -23,6 +23,7 @@ fastapi-iot-template/
 # DESIGN GOALS
 Create a FastApi backend for our IoT infrastructure.
 The application should be horizontally scalable (supporting scaling from 1,000 to 100,000+ active devices).
+We suppose that devices are not always 'online' - there might be problems with the internet on the device.
 
 # Modules & Architecture
 Because this is a backend that should support scaling and adaptability, we need to use abstract classes + interfaces in the core (Ports and Adapters / Hexagonal Architecture) so we can use them as a scaffolding for concrete infrastructure.
