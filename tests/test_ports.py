@@ -1,6 +1,8 @@
 import inspect
 
 from iot.ports.auth import AuthProviderPort, DeviceCredentialPort
+from iot.ports.files import FileStoragePort
+from iot.ports.session import SessionRevocationPort
 from iot.ports.cache import CachePort
 from iot.ports.messaging import MessageBrokerPort
 from iot.ports.storage import (
@@ -8,6 +10,7 @@ from iot.ports.storage import (
     ObjectStoragePort,
     TelemetryRepositoryPort,
 )
+from iot.ports.tenant import TenantRegistryPort
 
 
 def _assert_abstract_methods(port_class: type, expected_methods: set[str]) -> None:
@@ -45,3 +48,21 @@ def test_storage_ports_define_contract():
 
 def test_cache_port_define_contract():
     _assert_abstract_methods(CachePort, {"get", "set", "delete", "increment"})
+
+
+def test_tenant_registry_port_define_contract():
+    _assert_abstract_methods(
+        TenantRegistryPort,
+        {"get_by_slug", "get_by_id", "create"},
+    )
+
+
+def test_file_storage_port_define_contract():
+    _assert_abstract_methods(FileStoragePort, {"store", "delete"})
+
+
+def test_session_revocation_port_define_contract():
+    _assert_abstract_methods(
+        SessionRevocationPort,
+        {"revoke_tenant", "clear_tenant", "is_tenant_revoked"},
+    )

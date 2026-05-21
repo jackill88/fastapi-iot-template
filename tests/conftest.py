@@ -9,10 +9,13 @@ from iot.core.bootstrap import build_container
 
 
 @pytest.fixture
-def settings() -> Settings:
+def settings(tmp_path) -> Settings:
     return Settings(
         auth_pepper="test-pepper-not-for-production",
         device_auth_cache_enabled=False,
+        oauth_stub_enabled=True,
+        oauth_stub_token="test-admin-token",
+        file_storage_path=str(tmp_path / "uploads"),
     )
 
 
@@ -25,6 +28,11 @@ def app(settings: Settings):
 @pytest.fixture
 def client(app) -> TestClient:
     return TestClient(app)
+
+
+@pytest.fixture
+def admin_auth_headers() -> dict[str, str]:
+    return {"Authorization": "Bearer test-admin-token"}
 
 
 @pytest.fixture
